@@ -67,3 +67,9 @@
     transform: none;
   }
 }
+
+/* Source link button in the Conclusion section reuses the contact pill. */
+.conclusion__source {
+  display: inline-flex;
+  width: auto;
+}
