@@ -1,15 +1,47 @@
 .Canvas {
-    /* background-color: #ecf0f1; */
-    padding: 1em;
-    color: #ecf0f1;
-    display: grid;
-    /* height: 320px; */
-    grid-template-columns: 6px 3fr 1fr 6px;
-    grid-template-rows: 6px auto auto auto 6px;
-    grid-template-areas: '. . . .' '. title title .' '. panel button .' '. footer footer .' '. . . .';
-    gap: 1rem;
-    place-items: stretch;
-    text-align: center;
-    /* border-radius: 1rem; */
-    /* box-shadow: inset -1px -1px 4px rgba(110, 207, 246, 0.75), inset 1px 1px 4px rgba(247, 147, 29, 0.82); */
+  padding: 1em;
+  color: #ecf0f1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.Canvas .Body {
+  border: 2px solid #2c3e50;
+  box-shadow: -2px -2px 2px 2px orange, inset -2px -2px 2px 2px cyan;
+  line-height: 0;
+  min-width: 0;
+}
+
+.Canvas canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.Canvas .Button {
+  user-select: none;
+  cursor: pointer;
+  border: 2px solid #ecf0f1;
+  border-radius: 50%;
+  box-shadow: 4px 4px 6px #27ae60, -4px -4px 6px #1abc9c, inset -4px -4px 6px #e67e22, inset 4px 4px 6px #f1c40f;
+  padding: 1em;
+}
+
+.Canvas .Button:active {
+  background-color: #e74c3c;
+  box-shadow: inset -4px -4px 6px #f1c40f, inset 4px 4px 6px #e67e22;
+}
+
+@media (max-width: 600px) {
+  .Canvas {
+    grid-template-columns: 1fr;
+  }
+
+  .Canvas .Button {
+    justify-self: center;
+  }
 }

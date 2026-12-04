@@ -6,6 +6,14 @@ export default function AboutMe() {
     <>
       <h3>About Me</h3>
       <div className="container smaller neushadow">
+        <p>
+          I'm the Director of Customer Success Engineering at a Fortune 500 AI analytics company.
+        </p>
+        <p>
+          Over six years as an engineer, I've focused on building for the web and mobile: front-end web development
+          with React, cross-platform apps with React Native, and native iOS and Android apps with Swift and Jetpack
+          Compose.
+        </p>
         <p>I live in the Pacific Northwest with my wife, son, and two dogs. We love to go hiking and swimming.</p>
         <p>I enjoy coding, design, playing music, and videography.</p>
         {/* <p>

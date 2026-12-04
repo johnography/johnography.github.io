@@ -55,6 +55,20 @@ img {
   text-align: right;
 }
 
+.role-title {
+  font-family: 'Roboto', 'Courier New', Courier, monospace;
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin: 0.5rem 0.5rem 0.1rem;
+}
+
+.role-focus {
+  font-family: 'Source Code Pro', 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin: 0 0.5rem 1rem;
+}
+
 .smaller {
   font-size: 0.82rem;
 }
