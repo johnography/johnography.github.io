@@ -26,7 +26,7 @@ const leaseExpiringData = [
 export default function DataVis() {
   const targetRef = useRef(null);
   const size = useComponentSize(targetRef);
-  const { width, height } = size;
+  const { width } = size;
   const [data] = useState(initialData);
   return (
     <>
@@ -38,15 +38,15 @@ export default function DataVis() {
           visualizations of data.
         </p>
         <p>
-          Here is a grouped combo chart with dual axes. You can hover around on the data elements to get a tooltip with
-          the values.
+          Below, regional cost and capital expenditure share one year axis in two stacked panels, so each measure keeps
+          its own honest scale. Hover or tab through the years for a breakdown, or switch to the table view.
         </p>
         <div ref={targetRef} className="neushadow">
-          {width && height && <GroupedComboChart data={data} dimensions={{ width: width - 4, height: '240' }} />}
+          {width > 0 && <GroupedComboChart data={data} width={width - 4} />}
         </div>
         <p>
           This chart is a natively-styled SVG (Scalable Vector Graphic). One of the best qualities of an SVG file is
-          it's ability to be scaled to any size without any pixelization occuring. They can also be saved and imported
+          its ability to be scaled to any size without any pixelization occurring. They can also be saved and imported
           into other websites, documents, and presentations.
         </p>
       </div>

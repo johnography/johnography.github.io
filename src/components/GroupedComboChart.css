@@ -1,3 +1,231 @@
 text {
   fill: #ecf0f1;
 }
+
+.combo-chart {
+  --ink: #ecf0f1;
+  --ink-muted: rgba(236, 240, 241, 0.62);
+  --grid: rgba(236, 240, 241, 0.1);
+  --surface: #2c3e50;
+  padding: 1.25rem 1rem 1rem;
+  font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+}
+
+.combo-chart__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.combo-chart__title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.combo-chart__subtitle {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.combo-chart__toggle {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: rgba(236, 240, 241, 0.06);
+  border: 1px solid rgba(236, 240, 241, 0.2);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.combo-chart__toggle:hover,
+.combo-chart__toggle:focus-visible {
+  background: rgba(236, 240, 241, 0.14);
+  outline: none;
+}
+
+.combo-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  margin: 0.9rem 0 0.25rem;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.combo-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: default;
+  transition: opacity 150ms ease;
+}
+
+.combo-chart .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.combo-chart .swatch--line {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.combo-chart__plot {
+  position: relative;
+}
+
+.combo-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.combo-chart .panel-label {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.combo-chart .tick {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.combo-chart .end-label {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.combo-chart .grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.combo-chart .baseline {
+  stroke: rgba(236, 240, 241, 0.35);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.combo-chart .column {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: combo-grow 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: opacity 150ms ease;
+}
+
+.combo-chart .capex-line {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.combo-chart .capex-dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r 150ms ease;
+}
+
+.combo-chart .hover-band {
+  fill: rgba(236, 240, 241, 0.06);
+}
+
+.combo-chart .hit {
+  fill: transparent;
+  outline: none;
+}
+
+.combo-chart .hit:focus-visible {
+  stroke: rgba(110, 207, 246, 0.75);
+  stroke-width: 1.5;
+}
+
+.combo-chart__tooltip {
+  position: absolute;
+  top: 24px;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  background: rgba(30, 42, 56, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(236, 240, 241, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 0.75rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tooltip__year {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  line-height: 1.6;
+}
+
+.tooltip__label {
+  flex: 1;
+  color: var(--ink-muted);
+}
+
+.tooltip__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.combo-chart__table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.combo-chart__table th,
+.combo-chart__table td {
+  padding: 0.4rem 0.5rem;
+  text-align: right;
+  border-bottom: 1px solid var(--grid);
+}
+
+.combo-chart__table th:first-child,
+.combo-chart__table td:first-child {
+  text-align: left;
+}
+
+.combo-chart__table th {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@keyframes combo-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-chart .column {
+    animation: none;
+  }
+}
