@@ -1,0 +1,276 @@
+/* Shared coin-op arcade cabinet styles (Fortune Teller, Canvas). */
+
+.arcade-cabinet {
+  --orange: #f7931d;
+  --cyan: #6ecff6;
+  --ink: #ecf0f1;
+  --body: #2c3e50;
+  --deep: #1b2631;
+  --deeper: #10171f;
+  position: relative;
+  max-width: 440px;
+  margin: 1rem auto 0.5rem;
+  padding: 18px 18px 22px;
+  color: var(--ink);
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 30px 30px 14px 14px;
+  background: linear-gradient(180deg, #3d5671 0%, var(--body) 35%, #233140 100%) padding-box,
+    linear-gradient(135deg, var(--orange), var(--cyan)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 16px rgba(110, 207, 246, 0.35),
+    0 0 36px rgba(247, 147, 29, 0.15), 0 22px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.arcade-cabinet--wide {
+  max-width: none;
+}
+
+/* Kick plate / feet under the cabinet */
+.arcade-cabinet::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -12px;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(var(--deep), var(--deeper));
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Marquee ---------- */
+
+.arcade-marquee {
+  padding: 8px 12px;
+  border-radius: 20px 20px 8px 8px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(247, 147, 29, 0.3), transparent 70%), var(--deep);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.7), 0 2px 0 rgba(255, 255, 255, 0.06);
+}
+
+.arcade-marquee__title {
+  margin: 8px 0 2px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff4e6;
+  text-shadow: 0 0 2px #fff, 0 0 8px var(--orange), 0 0 18px var(--orange);
+}
+
+.arcade-marquee__subtitle {
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  color: #e3f7ff;
+  text-shadow: 0 0 6px var(--cyan), 0 0 14px var(--cyan);
+}
+
+.arcade-bulbs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.arcade-bulbs .bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 20%, var(--orange) 60%);
+  box-shadow: 0 0 6px var(--orange), 0 0 12px rgba(247, 147, 29, 0.6);
+  animation: arcade-chase 1.2s steps(1) infinite;
+}
+
+.arcade-bulbs .bulb:nth-child(even) {
+  background: radial-gradient(circle at 35% 35%, #fff 0 20%, var(--cyan) 60%);
+  box-shadow: 0 0 6px var(--cyan), 0 0 12px rgba(110, 207, 246, 0.6);
+  animation-delay: -0.6s;
+}
+
+@keyframes arcade-chase {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Glass window / screen ---------- */
+
+.arcade-glass {
+  position: relative;
+  overflow: hidden;
+}
+
+.arcade-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 23%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%);
+}
+
+.arcade-screen {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(var(--deep), var(--deeper));
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.6), inset 0 4px 10px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.arcade-screen__inner {
+  border-radius: 10px;
+  background: #0b1016;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(110, 207, 246, 0.35), 0 0 14px rgba(110, 207, 246, 0.25);
+  line-height: 0;
+}
+
+/* ---------- Control deck ---------- */
+
+.arcade-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #2a3a4c, var(--deep));
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.arcade-plate {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: rgba(236, 240, 241, 0.75);
+}
+
+/* Coin slot plate */
+.coin-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 58px;
+  padding: 10px 0 8px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #b6c3cc, #7f8c96 45%, #c9d3da 55%, #6f7b85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.coin-slot__slot {
+  width: 6px;
+  height: 30px;
+  border-radius: 3px;
+  background: #0b1016;
+  box-shadow: inset 0 0 4px #000, 0 0 6px rgba(247, 147, 29, 0.7);
+}
+
+.coin-slot__label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* ---------- Arcade push button ---------- */
+
+.arcade-button-bezel {
+  display: inline-grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #33465a, var(--deeper) 70%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.7), 0 0 0 2px var(--deeper),
+    0 0 14px rgba(110, 207, 246, 0.35);
+  flex-shrink: 0;
+}
+
+.arcade-button {
+  --cap-hi: #ffd29c;
+  --cap: #f7931d;
+  --cap-lo: #b85f05;
+  --skirt: #7f4103;
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-top: -8px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(ellipse 60% 30% at 50% 14%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 40%, var(--cap-hi) 0%, var(--cap) 45%, var(--cap-lo) 100%);
+  box-shadow: 0 8px 0 var(--skirt), 0 12px 14px rgba(0, 0, 0, 0.55), inset 0 -6px 10px rgba(0, 0, 0, 0.25),
+    inset 0 3px 6px rgba(255, 255, 255, 0.4);
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 150ms ease;
+}
+
+.arcade-button--cyan {
+  --cap-hi: #d6f4ff;
+  --cap: #6ecff6;
+  --cap-lo: #2a8fb8;
+  --skirt: #175f7c;
+}
+
+.arcade-button:hover {
+  filter: brightness(1.08) drop-shadow(0 0 10px var(--cap));
+}
+
+.arcade-button:active,
+.arcade-button.is-pressed {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 var(--skirt), 0 4px 6px rgba(0, 0, 0, 0.5), inset 0 -3px 8px rgba(0, 0, 0, 0.3),
+    inset 0 3px 6px rgba(255, 255, 255, 0.3);
+}
+
+.arcade-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+.arcade-button:disabled {
+  cursor: progress;
+  filter: saturate(0.6) brightness(0.9);
+}
+
+.arcade-button__text {
+  display: block;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 6px rgba(0, 0, 0, 0.35);
+}
+
+.arcade-footer {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  color: #e3f7ff;
+  text-shadow: 0 0 6px var(--cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-bulbs .bulb {
+    animation: none;
+  }
+}
+
+.arcade-button--cyan .arcade-button__text {
+  color: #0d3447;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}

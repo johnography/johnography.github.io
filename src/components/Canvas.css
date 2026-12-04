@@ -1,47 +1,32 @@
-.Canvas {
-  padding: 1em;
-  color: #ecf0f1;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1.5rem;
-  align-items: center;
-  text-align: center;
-}
+/* Canvas section sits in the shared arcade cabinet (css/arcade.css). */
 
-.Canvas .Body {
-  border: 2px solid #2c3e50;
-  box-shadow: -2px -2px 2px 2px orange, inset -2px -2px 2px 2px cyan;
-  line-height: 0;
-  min-width: 0;
-}
-
-.Canvas canvas {
+.constellation-machine canvas {
   display: block;
   width: 100%;
+  border-radius: 10px;
   cursor: crosshair;
   touch-action: pan-y;
 }
 
-.Canvas .Button {
-  user-select: none;
-  cursor: pointer;
-  border: 2px solid #ecf0f1;
-  border-radius: 50%;
-  box-shadow: 4px 4px 6px #27ae60, -4px -4px 6px #1abc9c, inset -4px -4px 6px #e67e22, inset 4px 4px 6px #f1c40f;
-  padding: 1em;
+.constellation-machine .arcade-deck {
+  justify-content: space-between;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
-.Canvas .Button:active {
-  background-color: #e74c3c;
-  box-shadow: inset -4px -4px 6px #f1c40f, inset 4px 4px 6px #e67e22;
+.constellation-machine .arcade-plate {
+  text-align: left;
 }
 
-@media (max-width: 600px) {
-  .Canvas {
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  .constellation-machine .arcade-deck {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
-  .Canvas .Button {
-    justify-self: center;
+  .constellation-machine .arcade-plate {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 }

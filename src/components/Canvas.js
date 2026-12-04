@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Marquee, ArcadeButton } from './Arcade';
 import './Canvas.css';
 
 const CYAN = [110, 207, 246];
@@ -200,12 +201,22 @@ export default function Canvas() {
           inside a React component, using requestAnimationFrame and sharp rendering on high-density displays.
         </p>
         <p>Move your pointer over it to pull the stars toward you, and click or tap to add more.</p>
-        <div className="Canvas">
-          <div className="Body" ref={wrapRef}>
-            <canvas ref={canvasRef} aria-label="Interactive animated constellation of glowing particles" role="img" />
+        <div className="arcade-cabinet arcade-cabinet--wide constellation-machine">
+          <Marquee title="Constellation" subtitle="Reach out & touch the stars" />
+          <div className="arcade-screen">
+            <div className="arcade-screen__inner arcade-glass" ref={wrapRef}>
+              <canvas ref={canvasRef} aria-label="Interactive animated constellation of glowing particles" role="img" />
+            </div>
           </div>
-          <div className="Button" onClick={scatter}>
-            Scatter!
+          <div className="arcade-deck">
+            <div className="arcade-plate">
+              Move · pull stars
+              <br />
+              Tap · add stars
+            </div>
+            <ArcadeButton color="cyan" onClick={scatter} label="Scatter the stars">
+              Scatter!
+            </ArcadeButton>
           </div>
         </div>
       </div>

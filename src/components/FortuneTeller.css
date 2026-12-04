@@ -1,83 +1,188 @@
-.Fortune-Teller {
-  /* background-color: #ecf0f1; */
-  padding: 1em;
-  color: #ecf0f1;
-  display: grid;
-  /* height: 320px; */
-  grid-template-columns: 6px 3fr 1fr 6px;
-  grid-template-rows: 6px auto auto auto 6px;
-  grid-template-areas: '. . . .' '. title title .' '. panel button .' '. footer footer .' '. . . .';
-  gap: 1rem;
-  place-items: stretch;
-  text-align: center;
-  /* border-radius: 1rem; */
-  /* box-shadow: inset -1px -1px 4px rgba(110, 207, 246, 0.75), inset 1px 1px 4px rgba(247, 147, 29, 0.82); */
+/* Coin-op fortune machine. Shared cabinet pieces live in css/arcade.css. */
+
+.fortune-machine .arcade-marquee__title {
+  font-size: 1.15rem;
 }
 
-.Fortune-Teller .Header {
-  grid-area: title;
-  /* border: 1px solid #ecf0f1; */
-  padding: 24px;
+/* Arched display window */
+.ft-window {
+  height: 230px;
+  margin-top: 16px;
+  border-radius: 46% 46% 14px 14px / 34% 34% 14px 14px;
+  background: radial-gradient(ellipse at 50% 72%, rgba(110, 207, 246, 0.22), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(247, 147, 29, 0.18), transparent 60%),
+    linear-gradient(180deg, #0f1720, var(--deep));
+  box-shadow: inset 0 0 0 3px var(--deeper), inset 0 0 26px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(247, 147, 29, 0.55),
+    0 0 12px rgba(247, 147, 29, 0.35);
 }
 
-.Fortune-Teller .Title {
-  font-size: 22px;
-  /* color: #2c3e50; */
+/* Twinkling backdrop */
+.ft-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1px 1px at 20% 25%, #fff, transparent),
+    radial-gradient(1px 1px at 75% 18%, #e3f7ff, transparent), radial-gradient(1.5px 1.5px at 62% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 32% 52%, #ffe2bf, transparent), radial-gradient(1px 1px at 85% 55%, #fff, transparent),
+    radial-gradient(1px 1px at 12% 60%, #e3f7ff, transparent), radial-gradient(1.5px 1.5px at 45% 14%, #ffe2bf, transparent);
+  opacity: 0.8;
+  animation: ft-twinkle 3s ease-in-out infinite alternate;
 }
 
-.Fortune-Teller .SubTitle {
-  font-style: italic;
-  /* text-shadow: 1px 1px 1.5px #27ae60, -1px 1px 1.5px #1abc9c; */
+@keyframes ft-twinkle {
+  to {
+    opacity: 0.35;
+  }
 }
 
-.Fortune-Teller,
-.Fortune-Teller .Header,
-.Fortune-Teller .Panel {
-  border: 2px solid #2c3e50;
-  /* border-radius: 0.25rem; */
-  box-shadow: -2px -2px 2px 2px orange, inset -2px -2px 2px 2px cyan;
-}
-
-.Fortune-Teller .Title,
-.Fortune-Teller .SubTitle,
-/* .Fortune-Teller .Panel, */
-.Fortune-Teller .Footer {
-  /* -webkit-text-stroke: 2px #2c3e50; */
-  /* text-shadow: 1px 1px 2px cyan, -1px -1px 2px orange; */
-  letter-spacing: 4px;
-}
-
-.Fortune-Teller .Panel {
-  grid-area: panel;
-  height: 5em;
-  display: grid;
-  place-items: center;
-}
-
-.Fortune-Teller .Button {
-  grid-area: button;
-  user-select: none;
-  cursor: pointer;
-  /* background-color: #ecf0f1; */
-  border: 2px solid #ecf0f1;
+/* Crystal orb */
+.ft-orb {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  width: 116px;
+  height: 116px;
+  margin-left: -58px;
   border-radius: 50%;
-  box-shadow: 4px 4px 6px #27ae60, -4px -4px 6px #1abc9c, inset -4px -4px 6px #e67e22, inset 4px 4px 6px #f1c40f;
-  place-self: center;
-  padding: 1em;
+  overflow: hidden;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.85) 0 6%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 50% 55%, rgba(110, 207, 246, 0.55), rgba(41, 128, 185, 0.4) 50%, rgba(16, 23, 31, 0.95) 100%);
+  box-shadow: 0 0 24px rgba(110, 207, 246, 0.55), 0 0 60px rgba(110, 207, 246, 0.2), inset 0 -10px 20px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 400ms ease, filter 400ms ease;
+  z-index: 1;
 }
 
-.Fortune-Teller .Button:active {
-  grid-area: button;
-  cursor: pointer;
-  background-color: #e74c3c;
-  border-radius: 50%;
-  box-shadow: inset -4px -4px 6px #f1c40f, inset 4px 4px 6px #e67e22;
-  place-self: center;
-  padding: 1em;
+.ft-orb__mist {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(247, 147, 29, 0.85) 60deg,
+    transparent 130deg,
+    rgba(110, 207, 246, 0.9) 210deg,
+    transparent 290deg
+  );
+  filter: blur(8px);
+  opacity: 0.75;
+  animation: ft-swirl 7s linear infinite;
 }
 
-.Fortune-Teller .Footer {
-  grid-area: footer;
+.ft-orb.is-active {
+  filter: brightness(1.25) saturate(1.2);
+  box-shadow: 0 0 30px rgba(247, 147, 29, 0.8), 0 0 80px rgba(247, 147, 29, 0.4), inset 0 -10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.ft-orb.is-active .ft-orb__mist {
+  animation-duration: 0.9s;
+}
+
+@keyframes ft-swirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Brass pedestal */
+.ft-pedestal {
+  position: absolute;
+  left: 50%;
+  top: 160px;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #8a4a06, #f7b25a 35%, #f7931d 55%, #7a3f04);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+
+.ft-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(227, 247, 255, 0.8);
+  text-shadow: 0 0 6px rgba(110, 207, 246, 0.8);
+}
+
+/* Card dispenser */
+.ft-dispenser {
+  margin-top: 16px;
+}
+
+.ft-dispenser__slot {
+  height: 12px;
+  margin: 0 18%;
+  border-radius: 6px;
+  background: #05080b;
+  box-shadow: inset 0 3px 4px #000, 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 10px rgba(247, 147, 29, 0.35);
+}
+
+.ft-dispenser__tray {
+  min-height: 96px;
+  margin: -6px 22% 0;
+  overflow: hidden;
+}
+
+.ft-card {
+  padding: 16px 14px 14px;
+  border-radius: 0 0 6px 6px;
+  color: #2c3e50;
+  background: linear-gradient(180deg, #d9dfe3 0, #f6f3ea 14px);
+  box-shadow: inset 0 0 0 1px rgba(44, 62, 80, 0.15), inset 0 0 0 5px #f6f3ea, inset 0 0 0 6px rgba(247, 147, 29, 0.7),
+    0 6px 12px rgba(0, 0, 0, 0.45);
+  animation: ft-eject 700ms cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
+
+.ft-card__head {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #b85f05;
+  margin-bottom: 6px;
+}
+
+.ft-card__text {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
   font-style: italic;
-  /* text-shadow: 1px 1px 1.5px #27ae60, -1px 1px 1.5px #1abc9c; */
+  line-height: 1.4;
+}
+
+.ft-placeholder {
+  padding-top: 26px;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: rgba(236, 240, 241, 0.55);
+}
+
+@keyframes ft-eject {
+  from {
+    transform: translateY(-105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .fortune-machine .arcade-plate {
+    display: none;
+  }
+
+  .ft-dispenser__tray {
+    margin-left: 10%;
+    margin-right: 10%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-stars,
+  .ft-orb__mist,
+  .ft-card {
+    animation: none;
+  }
 }
