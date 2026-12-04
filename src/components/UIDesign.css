@@ -1,0 +1,109 @@
+/* Interactive light demo: cyan shadow sits on the side facing the light,
+   orange on the opposite side, matching the site's .neushadow style. */
+
+.light-lab {
+  --lx: -0.7;
+  --ly: -0.7;
+  --px: 15%;
+  --py: 15%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  margin: 1.25rem 0;
+  padding: 2rem 1.25rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: radial-gradient(circle at var(--px) var(--py), rgba(110, 207, 246, 0.12), transparent 45%), #253544;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.light-lab__source {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #e3f7ff;
+  box-shadow: 0 0 10px 3px rgba(110, 207, 246, 0.9), 0 0 30px 10px rgba(110, 207, 246, 0.35);
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.light-lab.is-active .light-lab__source {
+  opacity: 1;
+}
+
+.light-lab__card {
+  max-width: 320px;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.5rem;
+  background: #2c3e50;
+  box-shadow: calc(var(--lx) * 4px) calc(var(--ly) * 4px) 8px rgba(110, 207, 246, 0.75),
+    calc(var(--lx) * -4px) calc(var(--ly) * -4px) 8px rgba(247, 147, 29, 0.82);
+  transition: box-shadow 80ms linear;
+}
+
+.light-lab__heading {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  text-shadow: calc(var(--lx) * 1px) calc(var(--ly) * 1px) 1px rgba(110, 207, 246, 0.75),
+    calc(var(--lx) * -1px) calc(var(--ly) * -1px) 1px rgba(247, 147, 29, 0.82);
+}
+
+.light-lab__card p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.ui-tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-tokens li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.ui-tokens__chip {
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(236, 240, 241, 0.25);
+}
+
+.ui-tokens__name {
+  font-size: 0.78rem;
+}
+
+.ui-tokens__value {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.72rem;
+  color: rgba(236, 240, 241, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-lab__card,
+  .light-lab__source {
+    transition: none;
+  }
+}
