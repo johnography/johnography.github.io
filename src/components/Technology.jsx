@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faHtml5,
   faCss3Alt,
-  faJsSquare,
+  faSquareJs,
   faReact,
   faNodeJs,
   faNpm,
@@ -52,7 +52,7 @@ const groups = [
     title: 'Web',
     items: [
       { name: 'React', icon: faReact, color: '#61dafb' },
-      { name: 'JavaScript', icon: faJsSquare, color: '#f1c40f' },
+      { name: 'JavaScript', icon: faSquareJs, color: '#f1c40f' },
       { name: 'HTML5', icon: faHtml5, color: '#e74c3c' },
       { name: 'CSS3', icon: faCss3Alt, color: '#2980b9' },
       { name: 'Node.js', icon: faNodeJs, color: '#27ae60' },

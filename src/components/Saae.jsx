@@ -12,7 +12,7 @@ export default function Saae() {
         </p>
         <p>
           My day-to-day spans the web and native iOS and Android, but this site focuses on what the browser can do.
-          It's a single-page React app on a custom Babel and Webpack setup, and every component, from the arcade
+          It's a single-page React app built with Vite, and every component, from the arcade
           cabinets to the D3 chart, is hand-coded without a UI kit or template.
         </p>
         <p>Take a look around, push a few buttons, and enjoy!</p>

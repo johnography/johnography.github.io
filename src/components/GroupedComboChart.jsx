@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import * as d3 from 'd3';
+import { max } from 'd3-array';
+import { scaleBand, scaleLinear } from 'd3-scale';
+import { area as d3Area, line as d3Line, curveMonotoneX } from 'd3-shape';
 import './GroupedComboChart.css';
 
 const REGIONS = [
@@ -35,8 +37,7 @@ export default function GroupedComboChart({ data, width: outerWidth }) {
   const [activeKey, setActiveKey] = useState(null);
   const [showTable, setShowTable] = useState(false);
 
-  const x = d3
-    .scaleBand()
+  const x = scaleBand()
     .domain(data.map((d) => d.Year))
     .range([M.left, width - M.right])
     .paddingInner(0.3)
@@ -44,29 +45,25 @@ export default function GroupedComboChart({ data, width: outerWidth }) {
   const barW = Math.max(4, Math.min(BAR_MAX, (x.bandwidth() - BAR_GAP * (REGIONS.length - 1)) / REGIONS.length));
   const groupW = barW * REGIONS.length + BAR_GAP * (REGIONS.length - 1);
 
-  const yCost = d3
-    .scaleLinear()
-    .domain([0, d3.max(data, (d) => d3.max(REGIONS, (r) => d[r.key]))])
+  const yCost = scaleLinear()
+    .domain([0, max(data, (d) => max(REGIONS, (r) => d[r.key]))])
     .nice(3)
     .range([COST_TOP + COST_H, COST_TOP]);
-  const yCapex = d3
-    .scaleLinear()
-    .domain([0, d3.max(data, (d) => d.Capex)])
+  const yCapex = scaleLinear()
+    .domain([0, max(data, (d) => d.Capex)])
     .nice(2)
     .range([CAPEX_TOP + CAPEX_H, CAPEX_TOP]);
 
   const cx = (d) => x(d.Year) + x.bandwidth() / 2;
-  const line = d3
-    .line()
+  const line = d3Line()
     .x(cx)
     .y((d) => yCapex(d.Capex))
-    .curve(d3.curveMonotoneX);
-  const area = d3
-    .area()
+    .curve(curveMonotoneX);
+  const area = d3Area()
     .x(cx)
     .y0(yCapex(0))
     .y1((d) => yCapex(d.Capex))
-    .curve(d3.curveMonotoneX);
+    .curve(curveMonotoneX);
 
   const dim = (key) => (activeKey && activeKey !== key ? 0.25 : 1);
   const active = activeYear === null ? null : data[activeYear];

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import PropTypes from "prop-types";
 import Header from "./components/Header";
 import LeftSidebar from "./components/LeftSidebar";
 import Main from "./components/Main";
@@ -13,7 +12,6 @@ import "./App.css";
 import "./css/johnography.css";
 import "./css/grid.css";
 import "./css/neumorphism.css";
-import { hot } from "react-hot-loader";
 
 export const menuItems = [
   {
@@ -65,6 +63,4 @@ function App(props) {
   );
 }
 
-App.propTypes = {};
-
-export default hot(module)(App);
+export default App;
