@@ -1,3 +1,69 @@
-.pointer {
+.contact__intro {
+  margin-top: 0;
+}
+
+.contact__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__link {
+  --accent: #6ecff6;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  color: #ecf0f1;
   cursor: pointer;
+  border: 1px solid rgba(236, 240, 241, 0.15);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.contact__link svg {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.contact__link--email {
+  --accent: #f7931d;
+}
+
+.contact__link--linkedin {
+  --accent: #4aa3df;
+}
+
+.contact__link--github {
+  --accent: #ecf0f1;
+}
+
+.contact__link:hover,
+.contact__link:focus-visible {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 12px -2px var(--accent), 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__link {
+    transition: none;
+  }
+
+  .contact__link:hover,
+  .contact__link:focus-visible {
+    transform: none;
+  }
 }
